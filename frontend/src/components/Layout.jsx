@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Shield, History, BarChart3, Menu, X } from "lucide-react";
+import { Shield, History, BarChart3, Menu, X, Upload } from "lucide-react";
 import { useState } from "react";
 
 const Layout = ({ children }) => {
@@ -8,6 +8,7 @@ const Layout = ({ children }) => {
   
   const navItems = [
     { path: "/", label: "ANALYZE", icon: Shield },
+    { path: "/bulk", label: "BULK", icon: Upload },
     { path: "/history", label: "HISTORY", icon: History },
     { path: "/dashboard", label: "DASHBOARD", icon: BarChart3 },
   ];
