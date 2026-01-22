@@ -167,8 +167,12 @@ class ReviewPredictor:
             'metrics': self.trainer.metrics
         }
     
-    def retrain(self) -> dict:
+    def retrain(self, texts: list = None, labels: list = None) -> dict:
         """Retrain models with fresh data"""
+        if texts and labels:
+            import pandas as pd
+            data = pd.DataFrame({'text': texts, 'label': labels})
+            return self.trainer.train(data=data)
         return self.trainer.train()
 
 
