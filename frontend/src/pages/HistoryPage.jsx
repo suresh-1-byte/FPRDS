@@ -224,6 +224,9 @@ const HistoryPage = () => {
                 )}
                 Prediction Details
               </DialogTitle>
+              <DialogDescription className="sr-only">
+                Detailed view of the review prediction analysis
+              </DialogDescription>
             </DialogHeader>
             
             {selectedPrediction && (
