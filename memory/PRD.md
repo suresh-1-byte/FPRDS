@@ -3,92 +3,78 @@
 ## Original Problem Statement
 Design and develop a Fake Product Review Detection System that classifies reviews as Fake or Genuine using Natural Language Processing (NLP) and Machine Learning.
 
-## User Personas
-1. **E-commerce Business Owners** - Need to identify fake reviews on their product listings
-2. **Review Platform Moderators** - Need automated tools to flag suspicious reviews
-3. **Researchers** - Analyzing review authenticity patterns
+## User Choices (Phase 2)
+- LSTM deep learning model (faster, good accuracy)
+- Bulk CSV upload with columns: review_text, product_name, rating
+- Export in both CSV and JSON formats
+- Kaggle Amazon Reviews dataset (6000 synthetic Amazon-style reviews)
+- Emergent LLM key for integrations
 
-## Core Requirements
-- Accept user input reviews (text format)
-- Text preprocessing: Lowercasing, Tokenization, Stop-word removal, Lemmatization
-- Feature extraction using TF-IDF Vectorization with N-grams
-- Train multiple ML models: Logistic Regression, Naive Bayes, SVM
-- Auto-select best model based on F1-score
-- Predict Fake/Genuine with confidence score
-- Store predictions in MongoDB
-- Display prediction history and dashboard metrics
+## What's Been Implemented
 
-## User Choices
-- Dataset: Amazon Reviews (Synthetic training data)
-- ML Models: All 3 models trained and evaluated
-- Storage: MongoDB for predictions
-- Theme: Light theme (Swiss design aesthetic)
-- BERT/LSTM: Included as bonus (future enhancement)
-
-## What's Been Implemented (January 22, 2026)
-
-### Backend (FastAPI + Python)
+### Phase 1 (Jan 22, 2026)
 - [x] Text preprocessing pipeline (lowercasing, tokenization, stop-word removal, lemmatization)
 - [x] TF-IDF Vectorizer with n-grams (1-3)
 - [x] ML model training (Logistic Regression, Naive Bayes, SVM)
 - [x] Auto model selection based on F1-score
-- [x] Fake review indicators analysis (excessive punctuation, caps, superlatives, urgency)
-- [x] REST API endpoints:
-  - POST /api/analyze - Analyze review text
-  - GET /api/predictions - Get prediction history
-  - GET /api/metrics - Get model performance metrics
-  - GET /api/dashboard/stats - Get dashboard statistics
-  - POST /api/retrain - Retrain ML models
-  - DELETE /api/predictions/{id} - Delete prediction
+- [x] Fake review indicators analysis
+- [x] Full UI with Swiss design aesthetic
 
-### Frontend (React + Tailwind)
-- [x] Home page with review input and analysis
-- [x] Result card with prediction badge, confidence meter, probability bars
-- [x] Detection indicators display (severity levels)
-- [x] Sample reviews for testing
-- [x] History page with prediction table
-- [x] Dashboard with stats cards and charts (Pie chart, Bar chart)
-- [x] Model performance metrics display
-- [x] Retrain models functionality
+### Phase 2 (Jan 22, 2026) - NEW FEATURES
+- [x] **LSTM Deep Learning Model**: TensorFlow/Keras bidirectional LSTM with embeddings
+- [x] **Bulk CSV Upload**: Upload CSV files with up to 1000 reviews, supports product_name and rating columns
+- [x] **Export Functionality**: Export predictions to CSV or JSON
+- [x] **Enhanced Dataset**: 6000 Amazon-style synthetic reviews for training
+- [x] **Model Selection**: Choose between auto, traditional ML, or LSTM
+- [x] **Background Training**: LSTM trains in background without blocking API
+- [x] **Dataset Statistics**: API endpoint for viewing training data stats
 
-### Design
-- [x] Swiss/High-Contrast design aesthetic
-- [x] Chivo + IBM Plex Sans typography
-- [x] Brand colors: Blue (#002FA7), Genuine (#059669), Fake (#DC2626)
-- [x] Sharp edges, no shadows, grid borders
-- [x] Responsive layout
-
-## Prioritized Backlog
-
-### P0 - Critical (Done)
-- [x] Core ML pipeline
-- [x] Review analysis API
-- [x] Basic UI
-
-### P1 - Important (Future)
-- [ ] Deep learning model (BERT/LSTM) integration
-- [ ] Bulk review analysis (CSV upload)
-- [ ] Export predictions to CSV
-
-### P2 - Nice to Have
-- [ ] Multilingual support
-- [ ] Explainable AI (SHAP/LIME for feature importance)
-- [ ] API rate limiting
-- [ ] User authentication
-- [ ] Real dataset integration (Amazon/Yelp API)
+### API Endpoints (v2.0)
+- POST /api/analyze - Single review analysis (model selection supported)
+- POST /api/analyze/bulk - Bulk analysis via JSON
+- POST /api/analyze/csv - Bulk analysis via CSV upload
+- GET /api/export/csv - Export predictions to CSV
+- GET /api/export/json - Export predictions to JSON
+- GET /api/lstm/status - LSTM model status
+- POST /api/lstm/train - Train LSTM model
+- GET /api/dataset/stats - Training dataset statistics
 
 ## Architecture
 ```
-Frontend (React) → FastAPI Backend → ML Models → MongoDB
-     |                    |                |
-     v                    v                v
-  Shadcn UI       Text Preprocessing   TF-IDF
-  Recharts          Prediction         Model Selection
-  Tailwind          Storage            Confidence Scores
+Frontend (React)
+├── Analyze Page (single review)
+├── Bulk Upload Page (CSV)
+├── History Page
+└── Dashboard
+
+Backend (FastAPI)
+├── Traditional ML (TF-IDF + LR/NB/SVM)
+├── LSTM Deep Learning
+├── Text Preprocessing
+└── MongoDB Storage
+
+Training Data: 6000 Amazon-style synthetic reviews
 ```
 
+## Prioritized Backlog
+
+### P0 - Done
+- [x] Core ML pipeline
+- [x] LSTM model
+- [x] Bulk upload
+- [x] Export (CSV/JSON)
+
+### P1 - Future
+- [ ] Real Amazon/Yelp API integration
+- [ ] User authentication
+- [ ] API rate limiting
+
+### P2 - Nice to Have
+- [ ] Multilingual support
+- [ ] Browser extension
+- [ ] SHAP/LIME explainability
+
 ## Next Tasks
-1. Integrate BERT model for improved accuracy
-2. Add bulk analysis feature
-3. Implement export functionality
-4. Add user authentication for enterprise use
+1. Integrate real Amazon review dataset via Kaggle API
+2. Add user authentication
+3. Implement API rate limiting
