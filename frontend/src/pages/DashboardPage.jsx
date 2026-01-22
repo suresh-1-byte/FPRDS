@@ -179,8 +179,8 @@ const DashboardPage = () => {
               </h2>
             </div>
             {stats?.total_reviews > 0 ? (
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-64" style={{ minHeight: '256px', minWidth: '100%' }}>
+                <ResponsiveContainer width="100%" height={256}>
                   <PieChart>
                     <Pie
                       data={pieData}
@@ -229,8 +229,8 @@ const DashboardPage = () => {
               )}
             </div>
             {modelMetricsData.length > 0 ? (
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="h-64" style={{ minHeight: '256px', minWidth: '100%' }}>
+                <ResponsiveContainer width="100%" height={256}>
                   <BarChart data={modelMetricsData} layout="vertical">
                     <XAxis type="number" domain={[0, 100]} />
                     <YAxis type="category" dataKey="name" width={100} tick={{ fontSize: 12 }} />
